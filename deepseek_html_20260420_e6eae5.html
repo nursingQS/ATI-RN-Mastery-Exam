@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ATI RN Mastery: 30 Essential Questions | Dynamic Theme Exam Mode</title>
+    <style>
+        :root {
+            --dark: #0d2b6b;
+            --mid: #1a4ba8;
+            --accent: #ffd700;
+            --bg: #eef3ff;
+            --border: #b8ccf0;
+            --hover: #d8e6ff;
+            --nav: #c0d0f0;
+            --rat-bg: #dce8ff;
+            --rat-border: #1a4ba8;
+            --text: #061840;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        }
+        html { height: 100%; }
+        body {
+            background: linear-gradient(145deg, var(--dark), var(--mid));
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+        }
+        .container {
+            width: 100vw;
+            height: 100%;
+            background: var(--bg);
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s;
+        }
+        .header {
+            background: linear-gradient(145deg, var(--dark), var(--mid));
+            color: white;
+            padding: 12px 24px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 70px;
+            border-bottom: 4px solid var(--accent);
+            transition: background 0.3s, border-color 0.3s;
+        }
+        .header h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .header h1 span {
+            background: var(--accent);
+            color: var(--dark);
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+        .subtitle {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        .counter {
+            background: rgba(255,255,255,0.15);
+            padding: 6px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            border: 2px solid var(--accent);
+        }
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: var(--border);
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent), var(--mid));
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .main-content {
+            flex: 1;
+            overflow: hidden;
+            padding: 16px 24px;
+            background: var(--bg);
+        }
+        .badge {
+            background: var(--accent);
+            color: var(--dark);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .question-area {
+            height: 100%;
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 2px solid var(--accent);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .question-header {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .question-body {
+            flex: 1;
+        }
+        .question-number {
+            background: linear-gradient(145deg, var(--dark), var(--mid));
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            border: 2px solid var(--accent);
+        }
+        .question-text {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            color: var(--text);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .options-container {
+            display: grid;
+            gap: 12px;
+            margin: 12px 0;
+        }
+        .option {
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            cursor: pointer;
+            background: white;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.15s;
+        }
+        .option:hover {
+            background: var(--hover);
+            border-color: var(--mid);
+        }
+        .option-letter {
+            background: linear-gradient(145deg, var(--mid), var(--dark));
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid var(--accent);
+        }
+        .option.selected {
+            background: #fffde7;
+            border-color: var(--accent);
+        }
+        .option.selected .option-letter {
+            background: var(--accent);
+            color: var(--dark);
+            border-color: var(--dark);
+        }
+        .option.correct {
+            background: #c8e6c9;
+            border-color: #2e7d32;
+        }
+        .option.correct .option-letter {
+            background: #2e7d32;
+            border-color: #1b5e20;
+            color: white;
+        }
+        .option.incorrect {
+            background: #ffcdd2;
+            border-color: #c62828;
+        }
+        .option.incorrect .option-letter {
+            background: #c62828;
+            border-color: #8e1a1a;
+        }
+        .result-tag {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .result-tag.correct { background: #c8e6c9; color: #1b5e20; border: 1px solid #2e7d32; }
+        .result-tag.incorrect { background: #ffcdd2; color: #b71c1c; border: 1px solid #c62828; }
+        .rationale-bar {
+            display: none;
+            background: var(--rat-bg);
+            border: 2px solid var(--rat-border);
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin-top: 12px;
+            line-height: 1.5;
+            animation: fadeIn 0.2s;
+        }
+        .rationale-bar.show { display: block; }
+        .selected-indicator { font-size: 0.85rem; color: var(--mid); margin: 5px 0; }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 20px;
+            background: var(--nav);
+            border-top: 2px solid var(--accent);
+            flex-shrink: 0;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .btn-primary { background: linear-gradient(145deg, var(--mid), var(--dark)); color: white; }
+        .btn-secondary { background: linear-gradient(145deg, var(--mid), var(--dark)); color: white; opacity: 0.85; }
+        .btn-random { background: linear-gradient(145deg, var(--accent), #c8a000); color: var(--dark); }
+        .btn-assessment { background: white; color: var(--dark); border: 2px solid var(--accent); }
+        .btn-skip { background: white; border: 2px solid var(--border); color: var(--dark); }
+        .btn-cancel { background: #e57373; color: white; display: none; }
+        .btn-cancel.show { display: inline-block; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(3px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal {
+            background: white;
+            border-radius: 28px;
+            width: min(92vw, 650px);
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .modal-header {
+            background: linear-gradient(145deg, var(--dark), var(--mid));
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--accent);
+        }
+        .modal-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            width: 32px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+        }
+        .modal-search { padding: 12px 16px; border-bottom: 1px solid #eee; }
+        .modal-search input { width: 100%; padding: 8px 12px; border-radius: 40px; border: 2px solid var(--border); }
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .as-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            background: white;
+            transition: 0.1s;
+        }
+        .as-card:hover { border-color: var(--mid); background: var(--hover); }
+        .as-num {
+            background: linear-gradient(145deg, var(--dark), var(--mid));
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            border: 2px solid var(--accent);
+        }
+        .as-title { font-weight: 600; font-size: 0.9rem; }
+        .as-count { font-size: 0.7rem; color: gray; }
+        .hidden { display: none !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 700px) {
+            .question-text { font-size: 1rem; }
+            .option { padding: 10px 12px; gap: 12px; }
+            .btn { padding: 8px 12px; font-size: 0.8rem; }
+            .navigation { flex-direction: column; align-items: stretch; }
+            .nav-buttons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div><h1>📚 ATI RN Mastery Exam <span>30 Questions • Dynamic Themes</span></h1><div class="subtitle">Comprehensive Review: Hypotension, SIADH, Thyroid, Dialysis, Seizure Safety & More</div></div>
+        <div class="counter" id="counter">1/30</div>
+    </div>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="main-content">
+        <div class="question-area">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-body">
+                    <div class="question-text" id="question"></div>
+                    <div class="question-badges"><span class="badge" id="qTypeBadge">Single</span><span id="resultTag" class="result-tag"></span></div>
+                </div>
+            </div>
+            <div class="options-container" id="options"></div>
+            <div id="selectedCount" class="selected-indicator"></div>
+            <div class="rationale-bar" id="rationaleBar"><strong>📘 RATIONALE:</strong><br><span id="rationaleText"></span></div>
+        </div>
+    </div>
+    <div class="navigation">
+        <div class="nav-buttons"><button class="btn btn-secondary" id="prevBtn">← Prev</button><button class="btn btn-random" id="randomBtn">🎲 Random</button><button class="btn btn-assessment" id="modalBtn">📋 Themes</button></div>
+        <div class="nav-buttons"><button class="btn btn-cancel" id="cancelBtn">✕ Clear</button><button class="btn btn-skip" id="skipBtn">⏭ Skip</button><button class="btn btn-primary" id="nextBtn">Submit</button></div>
+    </div>
+</div>
+<div class="modal-overlay" id="themeModal">
+    <div class="modal">
+        <div class="modal-header"><h2>🎨 Select Theme / Assessment Set</h2><button class="modal-close" id="closeThemeModal">✕</button></div>
+        <div class="modal-search"><input type="text" id="themeSearch" placeholder="🔍 Filter themes..." oninput="filterThemes(this.value)"></div>
+        <div class="modal-body" id="themeGrid"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- 30 complete questions (based on user input) ----------
+    const questions = [
+        { q: "A nurse is caring for a client with postoperative hypotension. After positioning the client supine with legs elevated, what additional assessment is most important to determine the cause?", opts: ["Palpate the bladder for distention", "Assess the surgical site and dressing for bleeding", "Check the last recorded pain medication", "Ask if the client has a history of fainting"], correct: [1], rat: "Post-op hypotension often results from hemorrhage. Assessing the surgical site/dressing for bleeding directly identifies hypovolemia from blood loss, which is a priority.", chap: 1, display: 1 },
+        { q: "A client with a history of migraine with aura reports an onset of flashing lights and visual changes. What is the nurse's priority action?", opts: ["Encourage fluids and notify the provider", "Reorient the client and document findings", "Turn on bright lights to assist with orientation", "Administer prescribed sumatriptan immediately"], correct: [3], rat: "Sumatriptan is most effective when taken at the first sign of aura or migraine onset; abortive therapy reduces severity. Delaying can reduce efficacy.", chap: 2, display: 2 },
+        { q: "A nurse is teaching a client with SIADH about fluid restriction and safety. Which client statement indicates correct understanding?", opts: ["I'll weigh myself daily and report a gain of more than 2 pounds in a day.", "If I feel confused or dizzy, I should lie down and rest until it passes.", "I'll use salt substitutes to improve flavor since I have to eat less protein.", "I'll drink at least 2 liters of water a day to stay hydrated."], correct: [0], rat: "Daily weight monitoring detects fluid retention early; rapid weight gain (>2 lbs/day) indicates worsening SIADH. Confusion requires immediate medical attention, not rest.", chap: 3, display: 3 },
+        { q: "A nurse is monitoring a client with Cushing's disease. Which assessment finding requires immediate provider notification?", opts: ["Blood glucose of 190 mg/dL", "2+ dependent edema in the lower extremities", "Thin, fragile skin with purple striae on the abdomen", "New-onset confusion and disorientation"], correct: [3], rat: "Confusion suggests severe hypercortisolism, possible adrenal crisis or electrolyte imbalances (hypokalemia, hypernatremia) requiring urgent intervention.", chap: 4, display: 4 },
+        { q: "A nurse is teaching a client with newly diagnosed hypothyroidism about levothyroxine therapy. Which statement indicates a need for further teaching?", opts: ["If I feel tired, I should double the dose to catch up.", "I will take this medication every morning on an empty stomach.", "It may take several weeks before I start to feel better.", "I will tell my provider if I develop chest pain or palpitations."], correct: [0], rat: "Doubling levothyroxine can cause thyrotoxicosis (palpitations, anxiety). Dosing must be consistent; changes require provider guidance.", chap: 5, display: 5 },
+        { q: "A nurse is caring for a client after hemodialysis. Which assessment finding related to the AV fistula requires immediate provider notification?", opts: ["A small ecchymosis around the needle insertion site", "A bruit is no longer audible over the fistula site", "The client reports tingling in the hand during dialysis", "The fistula site is warm and has a strong thrill"], correct: [1], rat: "Loss of bruit indicates thrombosis or occlusion of the AV fistula, a critical access loss requiring immediate intervention.", chap: 6, display: 6 },
+        { q: "A nurse is teaching a client performing peritoneal dialysis at home. Which statement indicates the client understands how to reduce infection risk?", opts: ["I'll clean the catheter exit site daily using sterile technique.", "I'll keep the catheter site covered with a warm compress between sessions.", "I'll warm the dialysate using a microwave before connecting it.", "If the drainage becomes cloudy, I'll increase my fluid intake."], correct: [0], rat: "Strict sterile technique during exit site care reduces peritonitis risk. Cloudy drainage indicates infection, not fluid intake.", chap: 7, display: 7 },
+        { q: "A nurse is administering IV fluids to a client with mild dehydration. Which assessment finding should prompt the nurse to slow the IV infusion rate?", opts: ["Blood pressure of 114/72 mm Hg", "Urine output of 50 mL/hour", "Client reports a headache and shortness of breath", "Dry mucous membranes and improved skin turgor"], correct: [2], rat: "Headache and SOB suggest fluid overload (pulmonary edema). Infusion rate should be slowed and provider notified immediately.", chap: 8, display: 8 },
+        { q: "A client with dehydration due to gastroenteritis is getting out of bed unassisted. Which nursing intervention is most effective in preventing falls?", opts: ["Place the bed in high Fowler's to promote GI function", "Leave the lights dimmed to avoid stimulating the client", "Educate the client to change positions slowly and use the call light", "Encourage the client to walk independently to promote mobility"], correct: [2], rat: "Orthostatic hypotension from dehydration increases fall risk; teaching slow position changes and call light use is key preventive measure.", chap: 9, display: 9 },
+        { q: "A nurse is preparing discharge teaching for a client who had a cardiac catheterization via the femoral artery. Which statement indicates a need for further teaching?", opts: ["If I notice numbness in my foot, I'll call the clinic.", "I can take a warm bath tonight to help me relax.", "I'll avoid climbing stairs for a few days.", "I should monitor the insertion site for swelling or discoloration."], correct: [1], rat: "Warm bath can increase bleeding risk from femoral site; shower only and avoid submersion for recommended period (usually 24-48h).", chap: 10, display: 10 },
+        { q: "A nurse is assessing a client diagnosed with aplastic anemia. Which of the following clinical findings should the nurse expect?", opts: ["Hypertension and flushed skin", "Bounding peripheral pulses and tachypnea", "Petechiae and spontaneous nosebleeds", "Weight gain and peripheral edema"], correct: [2], rat: "Aplastic anemia causes pancytopenia → thrombocytopenia leads to petechiae, bleeding gums, epistaxis. Not hypertension or edema.", chap: 11, display: 11 },
+        { q: "A nurse is reviewing medications for a client with type 2 diabetes taking metformin. Which newly prescribed medication would require the nurse to notify the provider due to potential risk for lactic acidosis?", opts: ["Ranitidine", "Iodinated contrast dye", "Acetaminophen", "Ibuprofen"], correct: [1], rat: "Iodinated contrast can cause acute kidney injury, increasing metformin accumulation and risk of lactic acidosis. Metformin should be held.", chap: 12, display: 12 },
+        { q: "The nurse is teaching a client with chronic kidney disease how to self-administer epoetin alfa. Which statement indicates correct understanding?", opts: ["I can mix this with my iron supplement to reduce injections.", "I will shake the vial before drawing up the medication.", "If I miss a dose, I should double the next dose.", "I will inject the medication into my thigh or abdomen."], correct: [3], rat: "Epoetin alfa is given subcutaneously (thigh, abdomen). Do not shake; do not mix with other meds; do not double doses.", chap: 13, display: 13 },
+        { q: "A nurse is reviewing lab values for a client scheduled for a contrast-enhanced CT scan who takes metformin. Which lab value requires provider notification before scan?", opts: ["Serum creatinine: 2.1 mg/dL", "Hemoglobin A1C: 7.4%", "Potassium: 4.3 mEq/L", "Blood glucose: 140 mg/dL"], correct: [0], rat: "Elevated creatinine indicates renal impairment, increasing lactic acidosis risk from metformin + contrast. Hold metformin and consult nephrology.", chap: 14, display: 14 },
+        { q: "A client receiving IV mannitol for increased ICP shows drop in BP and decreased urine output. What should the nurse do first?", opts: ["Elevate HOB to 90°", "Notify provider of mannitol toxicity", "Reassess ICP", "Stop the infusion and assess for dehydration"], correct: [3], rat: "Hypotension + oliguria suggests hypovolemia or acute kidney injury from osmotic diuresis. First: stop infusion, assess volume status.", chap: 15, display: 15 },
+        { q: "The nurse reviews a new prescription for propranolol in a client with asthma history. Which action is most appropriate?", opts: ["Document and reassess in 2h", "Increase fluids to reduce airway irritation", "Hold dose and notify provider about asthma", "Administer as prescribed and monitor fatigue"], correct: [2], rat: "Propranolol (non-selective beta-blocker) causes bronchospasm; contraindicated in asthma. Must hold and notify provider for alternative.", chap: 16, display: 16 },
+        { q: "A client with advanced metastatic cancer is experiencing terminal dyspnea. Which nonpharmacologic action is most effective for comfort?", opts: ["Coughing and deep breathing", "Fan blowing cool air across the face", "Increasing room humidity", "Supine with legs elevated"], correct: [1], rat: "Fan therapy reduces sensation of dyspnea via trigeminal nerve stimulation. Evidence-based for palliative dyspnea.", chap: 17, display: 17 },
+        { q: "A client with seizure history takes ginkgo biloba for memory. Which action should nurse take first?", opts: ["Document and continue monitoring", "Take ginkgo with food to reduce side effects", "Advise discontinue immediately", "Inform herbal supplements are regulated and safe"], correct: [2], rat: "Ginkgo lowers seizure threshold; immediate discontinuation reduces seizure risk. Notify provider.", chap: 18, display: 18 },
+        { q: "Client newly diagnosed with polycystic kidney disease feels overwhelmed. Most appropriate intervention?", opts: ["Defer changes until symptoms appear", "Set small achievable short-term goals", "Focus on long-term outcomes", "Explain poor compliance leads to early dialysis"], correct: [1], rat: "Small, attainable goals improve self-efficacy and engagement, reducing overwhelm.", chap: 19, display: 19 },
+        { q: "Client with ESRD expresses desire to stop dialysis. Which response reflects ethical client-centered approach?", opts: ["Stopping means you won't survive much longer.", "You need to speak with nephrologist.", "Let's talk more about what you're feeling.", "Don't give up now."], correct: [2], rat: "Exploration of feelings respects autonomy, allows values clarification, and supports informed decision-making.", chap: 20, display: 20 },
+        { q: "Graves' disease: which finding prompts immediate provider notification?", opts: ["Increased appetite, weight loss", "Soft moist skin", "HR 130 bpm and new-onset confusion", "Anxiety/restlessness"], correct: [2], rat: "Tachycardia + confusion suggests thyroid storm, a life-threatening emergency.", chap: 21, display: 21 },
+        { q: "Internal radiation therapy: which action demonstrates correct precautions?", opts: ["Cloth gown and gloves", "Door open to monitor", "≤30 minutes per shift direct contact", "Standing at foot of bed for prolonged assessment"], correct: [2], rat: "Time limit (30 min/shift) minimizes exposure. Lead apron, closed door, distance required.", chap: 22, display: 22 },
+        { q: "Stroke with dysphagia: which observation requires stopping feeding?", opts: ["Requests water between bites", "Coughs after swallowing liquids", "Hand gesture to communicate", "Chews slowly but swallows independently"], correct: [1], rat: "Coughing after swallowing indicates aspiration; stop feeding immediately.", chap: 23, display: 23 },
+        { q: "Left-sided stroke mobility teaching: which client statement indicates correct understanding?", opts: ["Walk independently to build strength", "Hold cane in right hand", "Avoid assistive devices", "Hold on to furniture"], correct: [1], rat: "For left weakness, cane in strong (right) hand for support and balance.", chap: 24, display: 24 },
+        { q: "Epilepsy seizure response: which instruction should be included?", opts: ["Hold client down", "Insert tongue blade", "Place pillow under head", "Call 911 for every seizure"], correct: [2], rat: "Protect head from injury; never restrain or place objects in mouth.", chap: 25, display: 25 },
+        { q: "Epilepsy home safety: which instruction is correct?", opts: ["Time seizure, side-lying position", "Place tongue depressor", "Restrain client", "Call 911 immediately"], correct: [0], rat: "Time seizure duration, position side-lying to prevent aspiration.", chap: 26, display: 26 },
+        { q: "Post-thyroidectomy 12hr: select all that require urgent intervention.", opts: ["Neck swelling firm/taut", "Difficulty speaking in full sentences", "Mild headache stable vitals", "Anxious/restless", "Muscle twitching face/hands"], correct: [0,1,4], rat: "Neck hematoma (airway), dysphonia (nerve injury), muscle twitching (hypocalcemia) are emergencies.", chap: 27, display: 27, multi: true },
+        { q: "Post-thyroidectomy: perioral numbness, muscle cramps. Which lab first?", opts: ["TSH", "Serum calcium", "Creatinine", "Potassium"], correct: [1], rat: "Symptoms indicate hypocalcemia due to parathyroid injury. Check calcium immediately.", chap: 28, display: 28 },
+        { q: "Post-mastectomy lymphedema prevention: select all correct statements.", opts: ["Avoid jewelry on affected arm", "Keep arm elevated when resting", "Avoid BP on affected arm", "Vigorous exercises to strengthen", "Use insect repellent gardening"], correct: [0,1,2,4], rat: "Avoid constriction, elevate, no BP/IV, insect repellent prevent infection. Vigorous exercise worsens lymphedema.", chap: 29, display: 29, multi: true },
+        { q: "1 week post-mastectomy: which finding requires follow-up as potential complication?", opts: ["Muscle tightness with light exercises", "Slight numbness upper inner arm", "Mild redness without drainage", "Soft tissue swelling and heaviness in affected arm"], correct: [3], rat: "Persistent swelling/heaviness suggests lymphedema; early intervention needed.", chap: 30, display: 30 }
+    ];
+
+    // theme variants (colorful for engagement)
+    const themes = {
+        1: { dark: "#0d2b6b", mid: "#1a4ba8", accent: "#ffd700", bg: "#eef3ff", border: "#b8ccf0", hover: "#d8e6ff", nav: "#c0d0f0", rat_bg: "#dce8ff", rat_border: "#1a4ba8", text: "#061840" },
+        2: { dark: "#2c3e50", mid: "#3498db", accent: "#f1c40f", bg: "#ecf0f1", border: "#bdc3c7", hover: "#dfe6e9", nav: "#b0bec5", rat_bg: "#e8f0fe", rat_border: "#2980b9", text: "#1e2a36" },
+        3: { dark: "#14532d", mid: "#16a34a", accent: "#facc15", bg: "#f0fdf4", border: "#bbf7d0", hover: "#dcfce7", nav: "#86efac", rat_bg: "#e4f5e9", rat_border: "#15803d", text: "#052e16" },
+        4: { dark: "#4a0e2e", mid: "#b91c6c", accent: "#fbbf24", bg: "#fdf2f8", border: "#fbcfe8", hover: "#fce7f3", nav: "#f9a8d4", rat_bg: "#fae8ff", rat_border: "#9d174d", text: "#2c0a1e" },
+        5: { dark: "#1e1b4b", mid: "#4f46e5", accent: "#f97316", bg: "#eef2ff", border: "#c7d2fe", hover: "#e0e7ff", nav: "#a5b4fc", rat_bg: "#e0e7ff", rat_border: "#4338ca", text: "#0f0c29" }
+    };
+
+    let currentIndex = 0;
+    let selectedOptions = [];
+    let answered = false;
+
+    function applyTheme(chapKey) { let t = themes[chapKey] || themes[1]; let r = document.documentElement.style; r.setProperty('--dark', t.dark); r.setProperty('--mid', t.mid); r.setProperty('--accent', t.accent); r.setProperty('--bg', t.bg); r.setProperty('--border', t.border); r.setProperty('--hover', t.hover); r.setProperty('--nav', t.nav); r.setProperty('--rat-bg', t.rat_bg); r.setProperty('--rat-border', t.rat_border); r.setProperty('--text', t.text); }
+
+    function render() {
+        const q = questions[currentIndex];
+        applyTheme(q.chap);
+        document.getElementById('question').textContent = q.q;
+        document.getElementById('questionNumber').textContent = q.display;
+        document.getElementById('counter').textContent = `${q.display}/30`;
+        document.getElementById('progressBar').style.width = ((currentIndex+1)/30*100)+'%';
+        const isSata = q.multi || q.correct.length > 1;
+        document.getElementById('qTypeBadge').textContent = isSata ? 'SATA' : 'Single';
+        document.getElementById('resultTag').textContent = '';
+        document.getElementById('rationaleBar').classList.remove('show');
+        const optsDiv = document.getElementById('options');
+        optsDiv.innerHTML = '';
+        const letters = ['A','B','C','D','E'];
+        q.opts.forEach((opt, idx) => {
+            const div = document.createElement('div'); div.className = 'option'; div.setAttribute('data-idx', idx);
+            const letterSpan = document.createElement('div'); letterSpan.className = 'option-letter'; letterSpan.textContent = letters[idx];
+            const textSpan = document.createElement('div'); textSpan.textContent = opt;
+            div.appendChild(letterSpan); div.appendChild(textSpan);
+            div.onclick = () => selectOption(idx);
+            optsDiv.appendChild(div);
+        });
+        document.getElementById('selectedCount').textContent = '';
+        document.getElementById('cancelBtn').classList.remove('show');
+        selectedOptions = [];
+        answered = false;
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        document.getElementById('skipBtn').disabled = currentIndex === questions.length-1;
+        document.getElementById('skipBtn').style.display = 'inline-block';
+        document.getElementById('nextBtn').textContent = 'Submit';
+    }
+
+    function selectOption(idx) {
+        if(answered) return;
+        const q = questions[currentIndex];
+        const isSata = q.multi || q.correct.length > 1;
+        if(isSata) {
+            const pos = selectedOptions.indexOf(idx);
+            if(pos === -1) selectedOptions.push(idx);
+            else selectedOptions.splice(pos,1);
+            document.getElementById('selectedCount').textContent = selectedOptions.length + " option(s) selected";
+            document.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+            selectedOptions.forEach(i => document.querySelector(`.option[data-idx='${i}']`).classList.add('selected'));
+            const cancelBtn = document.getElementById('cancelBtn');
+            if(selectedOptions.length) cancelBtn.classList.add('show');
+            else cancelBtn.classList.remove('show');
+        } else {
+            selectedOptions = [idx];
+            submitAnswer();
+        }
+    }
+
+    function submitAnswer() {
+        if(selectedOptions.length === 0) return;
+        const q = questions[currentIndex];
+        answered = true;
+        const correctIndices = q.correct;
+        const isCorrect = selectedOptions.length === correctIndices.length && selectedOptions.every(v => correctIndices.includes(v));
+        const allOpts = document.querySelectorAll('.option');
+        allOpts.forEach(opt => {
+            const idx = parseInt(opt.getAttribute('data-idx'));
+            if(correctIndices.includes(idx)) opt.classList.add('correct');
+            else if(selectedOptions.includes(idx)) opt.classList.add('incorrect');
+        });
+        const tag = document.getElementById('resultTag');
+        tag.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+        tag.className = `result-tag ${isCorrect ? 'correct' : 'incorrect'}`;
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('skipBtn').style.display = 'none';
+        document.getElementById('nextBtn').textContent = 'Next →';
+        if(q.rat) { document.getElementById('rationaleText').innerHTML = q.rat; document.getElementById('rationaleBar').classList.add('show'); }
+    }
+
+    function nextCard() { if(!answered && selectedOptions.length) submitAnswer(); else if(answered && currentIndex < questions.length-1) { currentIndex++; render(); } }
+    function prevCard() { if(currentIndex > 0) { currentIndex--; render(); } }
+    function skipCard() { if(!answered && currentIndex < questions.length-1) { currentIndex++; render(); } }
+    function randomCard() { currentIndex = Math.floor(Math.random()*questions.length); render(); }
+    function cancelSelection() { selectedOptions = []; document.querySelectorAll('.option').forEach(o => o.classList.remove('selected')); document.getElementById('selectedCount').textContent = ''; document.getElementById('cancelBtn').classList.remove('show'); }
+
+    // Theme modal
+    function openThemeModal() {
+        const grid = document.getElementById('themeGrid');
+        grid.innerHTML = '';
+        const themesList = [{num:1,name:"Classic RN Blue"}, {num:2,name:"Deep Ocean"}, {num:3,name:"Forest Sage"}, {num:4,name:"Rosewood"}, {num:5,name:"Indigo Ember"}];
+        themesList.forEach(t => {
+            const card = document.createElement('div'); card.className = 'as-card'; card.setAttribute('data-name', t.name.toLowerCase());
+            const numDiv = document.createElement('div'); numDiv.className = 'as-num'; numDiv.textContent = t.num;
+            const info = document.createElement('div'); info.className = 'as-info';
+            const title = document.createElement('div'); title.className = 'as-title'; title.textContent = t.name;
+            const count = document.createElement('div'); count.className = 'as-count'; count.textContent = "Theme preset";
+            info.appendChild(title); info.appendChild(count); card.appendChild(numDiv); card.appendChild(info);
+            card.onclick = () => { applyTheme(t.num); closeThemeModal(); };
+            grid.appendChild(card);
+        });
+        document.getElementById('themeModal').classList.add('open');
+    }
+    function closeThemeModal() { document.getElementById('themeModal').classList.remove('open'); }
+    window.filterThemes = (val) => { let v=val.toLowerCase(); document.querySelectorAll('#themeGrid .as-card').forEach(c=>c.classList.toggle('hidden',!c.getAttribute('data-name').includes(v))); };
+
+    document.getElementById('prevBtn').onclick = prevCard;
+    document.getElementById('nextBtn').onclick = nextCard;
+    document.getElementById('skipBtn').onclick = skipCard;
+    document.getElementById('randomBtn').onclick = randomCard;
+    document.getElementById('modalBtn').onclick = openThemeModal;
+    document.getElementById('closeThemeModal').onclick = closeThemeModal;
+    document.getElementById('cancelBtn').onclick = cancelSelection;
+    document.getElementById('themeModal').addEventListener('click', e => { if(e.target === document.getElementById('themeModal')) closeThemeModal(); });
+    document.addEventListener('keydown', e => { if(e.key === 'ArrowRight') nextCard(); if(e.key === 'ArrowLeft') prevCard(); if(e.key === 'Escape') closeThemeModal(); });
+    render();
+</script>
+</body>
+</html>
